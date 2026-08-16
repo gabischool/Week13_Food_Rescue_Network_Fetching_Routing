@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Routes, Route } from "react-router-dom";
+import {BrowserRouter, Routes, Route } from "react-router-dom";
 import { getFoodListings } from "./api/foodApi.js";
 import Navbar from "./components/Navbar.jsx";
 import BoardPage from "./pages/BoardPage.jsx";
@@ -18,13 +18,48 @@ function App() {
   // On failure: setStatus("error").
   // ↓ your useEffect goes here
 
-  return (
-    <div className="app">
-      <Navbar />
+  useEffect(()=>{
 
-      {/* ---- 2. ROUTING ----------------------------------------------------
-          Add a <Routes> block here, with two <Route>s:
- */}
+    async function loadlistings(){
+       try{
+        const data = await  getFoodListings();
+        setListings(data);
+        setStatus("success");
+
+       } catch(error){
+       setStatus("error")
+       }
+    }
+  loadlistings();
+  },[]);
+
+  
+ return (
+  <div className="app">
+    <Navbar />
+
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <BoardPage
+            listings={listings}
+            status={status}
+          />
+        }
+      />
+<Route
+  path="/listings/:listingId"
+  element={
+    <ListingDetailPage
+      listings={listings}
+      status={status}
+    />
+  }
+  />
+    </Routes>
+ 
+
 
       <footer className="board-footer">
         Food Rescue Network is a classroom prototype for learning React. It isn&apos;t a real
