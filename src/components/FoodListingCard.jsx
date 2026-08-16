@@ -27,7 +27,7 @@ function FoodListingCard({ listing }) {
           </span>
         </div>
 
-        <Link to={`/listings/${listing.id}`} className="details-button">
+        <Link to={`/listings/${listing.id}`}className="details-button">
           See details →
         </Link>
       </div>

@@ -14,7 +14,11 @@ function ListingDetailPage({ listings, status }) {
     );
   }
 
-  const listing = listings.find((item) => item.id === listingId);
+  // const listing = listings.find((item) => item.id === listingId);
+
+const listing = listings.find(
+  (item) => String(item.id) === String(listingId)
+);
 
   if (!listing) {
     return (
