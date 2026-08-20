@@ -11,17 +11,66 @@ import ListingDetailPage from "./pages/ListingDetailPage.jsx";
 function App() {
   const [listings, setListings] = useState([]);
   const [status, setStatus] = useState("loading"); // "loading" | "success" | "error"
+  const [api, setApi] = useState({})
 
+  
+  
   // ---- 1. FETCH ----------------------------------------------------------
   // Write a useEffect that runs ONCE (empty dependency array []) and calls
   // getFoodListings(). On success: setListings(data) then setStatus("success").
   // On failure: setStatus("error").
   // ↓ your useEffect goes here
 
+
+useEffect(() => {
+
+
+    getFoodListings()
+        .then((data) => {
+          setListings(data);
+          setStatus("success");
+        })
+        .catch(() => {
+          setStatus("error");
+        });
+
+    const fetchApi = async () => {
+      const response = await fetch(
+        "https://dummyjson.com/products/category/groceries?limit=8&select=title,description,category,stock"
+      )
+
+      if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`)
+      }
+
+      const data = await response.json()
+
+      setApi(data)
+      
+      
+      return data
+    }
+    fetchApi()
+    
+      
+   
+    
+  }, [])
+
+
   return (
     <div className="app">
       <Navbar />
+      <Routes>
+         <Route path="/BoardPage" element={<BoardPage/>} />
+         <Route path="/ListingDetailPage/:id" element={<ListingDetailPage/>} />
+      </Routes>
 
+      <BoardPage listings={listings} status={status} />
+      <ListingDetailPage listings={listings} />
+     
+      
+      
       {/* ---- 2. ROUTING ----------------------------------------------------
           Add a <Routes> block here, with two <Route>s:
  */}
