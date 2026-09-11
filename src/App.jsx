@@ -18,6 +18,17 @@ function App() {
   // On failure: setStatus("error").
   // ↓ your useEffect goes here
 
+  useEffect(() => {
+    getFoodListings()
+      .then((data) => {
+        setListings(data);
+        setStatus("success");
+      })
+      .catch(() => {
+        setStatus("error");
+      });
+  }, []);
+
   return (
     <div className="app">
       <Navbar />
@@ -25,6 +36,10 @@ function App() {
       {/* ---- 2. ROUTING ----------------------------------------------------
           Add a <Routes> block here, with two <Route>s:
  */}
+      <Routes>
+        <Route path="/" element={<BoardPage listings={listings} status={status} />} />
+        <Route path="/listing/:id" element={<ListingDetailPage />} />
+      </Routes>
 
       <footer className="board-footer">
         Food Rescue Network is a classroom prototype for learning React. It isn&apos;t a real
